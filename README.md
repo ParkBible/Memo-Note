@@ -63,6 +63,14 @@ TipTap(ProseMirror) 에디터의 입력 규칙으로, 아래처럼 치는 순간
 | `APP_ORIGIN` | 로그인 콜백 기준 주소. 프록시 뒤라 요청 주소가 틀릴 때만 |
 | `API_PORT` | 로컬 API 포트 (기본 8790) |
 
+## 앱으로 설치 (PWA)
+
+`public/manifest.webmanifest` + 아이콘으로 홈 화면·독에 앱처럼 설치된다(주소창 없는 `standalone` 창). 서비스 워커는 두지 않아 오프라인 실행은 안 된다.
+
+- 안드로이드·데스크톱 크롬/엣지: 주소창의 설치 버튼 또는 메뉴 → **앱 설치**
+- iOS 사파리: 공유 → **홈 화면에 추가** (`apple-touch-icon.png` 사용)
+- 아이콘은 헤더의 도장 모양 로고(`Icon` 의 `note` + 이중 테두리, -4도)를 종이색 바탕에 옮긴 것이다. `icon-maskable-512.png` 는 안드로이드가 모양을 잘라 쓰는 전체 채움 버전.
+
 ## 배포 (Vercel)
 
 1. 구글 클라우드 콘솔에서 위 OAuth 클라이언트에 리디렉션 URI 추가: `http://localhost:5182/api/auth/callback`, `https://<도메인>/api/auth/callback`
